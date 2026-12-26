@@ -1,0 +1,88 @@
+<mujoco model="six_axis_industrial_robot_arm">
+  <compiler angle="radian" autolimits="true"/>
+
+  <default>
+    <joint damping="4" armature="0.04" frictionloss="0.1"/>
+    <geom density="720" friction="0.8 0.1 0.1" contype="1" conaffinity="1"/>
+    <position kp="110"/>
+  </default>
+
+  <worldbody>
+    <body name="base" pos="0 0 0.08">
+      <geom name="base_plate" type="cylinder" size="0.18 0.08"
+            rgba="0.12 0.15 0.20 1" density="1800"/>
+
+      <body name="axis_1_link" pos="0 0 0.08">
+        <joint name="joint1_base" type="hinge" axis="0 0 1"
+               range="-3.14 3.14"/>
+        <geom name="axis_1_housing" type="cylinder" size="0.13 0.11"
+              rgba="0.92 0.48 0.08 1"/>
+
+        <body name="upper_arm" pos="0 0 0.11">
+          <joint name="joint2_shoulder" type="hinge" axis="0 1 0"
+                 range="-1.75 1.40"/>
+          <geom name="shoulder_housing" type="sphere" size="0.13"
+                rgba="0.15 0.20 0.27 1"/>
+          <geom name="upper_link" type="capsule" fromto="0 0 0 0 0 0.43"
+                size="0.075" rgba="0.95 0.52 0.10 1"/>
+
+          <body name="forearm" pos="0 0 0.43">
+            <joint name="joint3_elbow" type="hinge" axis="0 1 0"
+                   range="-2.35 2.35"/>
+            <geom name="elbow_housing" type="sphere" size="0.105"
+                  rgba="0.15 0.20 0.27 1"/>
+            <geom name="lower_link" type="capsule" fromto="0 0 0 0 0 0.34"
+                  size="0.062" rgba="0.95 0.52 0.10 1"/>
+
+            <body name="wrist_roll" pos="0 0 0.34">
+              <joint name="joint4_wrist_roll" type="hinge" axis="0 0 1"
+                     range="-3.14 3.14"/>
+              <geom name="wrist_1" type="cylinder" size="0.085 0.075"
+                    rgba="0.16 0.21 0.28 1"/>
+
+              <body name="wrist_pitch" pos="0 0 0.075">
+                <joint name="joint5_wrist_pitch" type="hinge" axis="0 1 0"
+                       range="-2.10 2.10"/>
+                <geom name="wrist_2" type="capsule" fromto="0 0 0 0 0 0.12"
+                      size="0.07" rgba="0.95 0.52 0.10 1"/>
+
+                <body name="wrist_yaw" pos="0 0 0.12">
+                  <joint name="joint6_wrist_yaw" type="hinge" axis="0 0 1"
+                         range="-3.14 3.14"/>
+                  <geom name="tool_flange" type="cylinder" size="0.075 0.045"
+                        rgba="0.16 0.21 0.28 1"/>
+
+                  <body name="gripper" pos="0 0 0.055">
+                    <geom name="gripper_palm" type="box" size="0.10 0.055 0.035"
+                          rgba="0.28 0.32 0.38 1"/>
+                    <geom name="left_finger" type="box" pos="0.075 0 0.10"
+                          size="0.025 0.035 0.10" rgba="0.12 0.14 0.17 1"/>
+                    <geom name="right_finger" type="box" pos="-0.075 0 0.10"
+                          size="0.025 0.035 0.10" rgba="0.12 0.14 0.17 1"/>
+                    <site name="tool_center" pos="0 0 0.20" size="0.025"
+                          rgba="0.1 1 0.25 1"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="axis1_position" joint="joint1_base" ctrlrange="-3.14 3.14"/>
+    <position name="axis2_position" joint="joint2_shoulder" ctrlrange="-1.75 1.40"/>
+    <position name="axis3_position" joint="joint3_elbow" ctrlrange="-2.35 2.35"/>
+    <position name="axis4_position" joint="joint4_wrist_roll" ctrlrange="-3.14 3.14"/>
+    <position name="axis5_position" joint="joint5_wrist_pitch" ctrlrange="-2.10 2.10"/>
+    <position name="axis6_position" joint="joint6_wrist_yaw" ctrlrange="-3.14 3.14"/>
+  </actuator>
+
+  <keyframe>
+    <key name="home"
+         qpos="0 -0.50 0.90 0 -0.40 0"
+         ctrl="0 -0.50 0.90 0 -0.40 0"/>
+  </keyframe>
+</mujoco>

@@ -1,0 +1,42 @@
+# 这是从本地工作区整理的公开源码快照：默认不跟踪任何文件，只放行明确纳入仓库的白名单。
+# 原始工作区里的模型、专有资产、虚拟环境、训练产物和第三方工程仍保留在本地，不会被误提交。
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/ARCHIVE.md
+!/THIRD_PARTY_NOTICES.md
+!/requirements.txt
+!/setup.ps1
+!/run_demo.bat
+!/run_go2.bat
+!/run_go2_ue.bat
+!/demo.py
+!/go2_demo.py
+
+# MuJoCo / Unreal Engine 辅助脚本
+!/tools/
+/tools/*
+!/tools/*.py
+
+# 模型与机器人工程工具
+!/models/
+/models/*
+!/models/robot_arm.xml
+!/models/scene.xml
+!/models/robot_projects_index.json
+!/models/unitree_go2/
+!/models/robot_project_tools/
+/models/robot_project_tools/*
+!/models/robot_project_tools/*.py
+!/models/unified_training/
+/models/unified_training/*
+!/models/unified_training/*.py
+!/models/unified_training/README.md
+!/models/unified_training/SHARED_SCENE.md
+!/models/unified_training/requirements.txt
+!/models/unified_training/install_dependencies.bat
+
+# Python 缓存
+__pycache__/
+*.py[cod]
